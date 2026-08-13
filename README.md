@@ -139,9 +139,9 @@ npm run dev
 
 ## 💻 What you need to do
 
-- [ ] Create a module-level `tasks` list with `id`, `title`, and `done`, using unique incremental IDs.
-- [ ] Implement `GET /tasks`, `POST /tasks`, `PUT /tasks/{task_id}`, `PATCH /tasks/{task_id}`, and `DELETE /tasks/{task_id}` using in-memory state.
-- [ ] Implement `POST /instruction` to receive `{ "transcription": "..." }`, call Groq, and return **only** routing JSON (no task execution):
+- [x] Create a module-level `tasks` list with `id`, `title`, and `done`, using unique incremental IDs.
+- [x] Implement `GET /tasks`, `POST /tasks`, `PUT /tasks/{task_id}`, `PATCH /tasks/{task_id}`, and `DELETE /tasks/{task_id}` using in-memory state.
+- [x] Implement `POST /instruction` to receive `{ "transcription": "..." }`, call Groq, and return **only** routing JSON (no task execution):
 
 ```json
 {
@@ -151,8 +151,8 @@ npm run dev
 }
 ```
 
-- [ ] Implement `POST /transcribe` to accept `multipart/form-data`, convert audio to text, reuse `/instruction` logic, execute the selected action, and return `transcription`, `instruction`, and `result`.
-- [ ] Do not hardcode intent matching with manual rules such as `if "add" in text`.
+- [x] Implement `POST /transcribe` to accept `multipart/form-data`, convert audio to text, reuse `/instruction` logic, execute the selected action, and return `transcription`, `instruction`, and `result`.
+- [x] Do not hardcode intent matching with manual rules such as `if "add" in text`.
 
 ⚠️ **IMPORTANT:** The frontend does not resolve intents with Web Speech API. It only captures audio (up to 20 seconds), sends it to `POST /transcribe`, and shows backend transcription to debug STT vs. routing issues.
 
@@ -186,10 +186,20 @@ If the transcription is correct but the action is wrong, the problem is in `/ins
 
 ## ✅ What we will evaluate
 
-- [ ] `POST /transcribe` accepts audio, transcribes it, and reuses `/instruction` routing logic.
-- [ ] `POST /instruction` receives plain text and returns only routing JSON (no action execution).
-- [ ] `GET /tasks`, `POST /tasks`, `PUT /tasks/{task_id}`, `PATCH /tasks/{task_id}`, and `DELETE /tasks/{task_id}` work correctly with in-memory state.
-- [ ] The frontend displays the transcription returned by the backend to help distinguish STT errors from routing errors.
+- [x] `POST /transcribe` accepts audio, transcribes it, and reuses `/instruction` routing logic.
+- [x] `POST /instruction` receives plain text and returns only routing JSON (no action execution).
+- [x] `GET /tasks`, `POST /tasks`, `PUT /tasks/{task_id}`, `PATCH /tasks/{task_id}`, and `DELETE /tasks/{task_id}` work correctly with in-memory state.
+- [x] The frontend displays the transcription returned by the backend to help distinguish STT errors from routing errors.
+
+## Tests
+
+Run the complete automated suite with:
+
+```bash
+uv run python -m unittest discover -v
+```
+
+The tests cover task CRUD and validation, CORS, strict Groq routing JSON, audio transcription wiring, and the create/list/update/delete command lifecycle. External Groq calls require a real `GROQ_API_KEY` in the ignored `.env` file; tests replace only that external network boundary.
 
 ---
 
