@@ -1,12 +1,12 @@
 from functools import lru_cache
 from typing import Annotated
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    groq_api_key: str
+    groq_api_key: SecretStr | None = None
     groq_model: str = "llama-3.1-8b-instant"
     groq_transcription_model: str = "whisper-large-v3-turbo"
     request_timeout_seconds: float = 45.0
